@@ -476,6 +476,102 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
   .split .w > span { transform: none; transition: none; }
   .to-top { transition: none; }
 }
+
+/* ===== card lift ===== */
+.section { overflow-x: clip; }
+.card:hover, .dir:hover { transform: perspective(900px) translateY(-12px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 2px 4px rgba(43,22,80,.06), 0 16px 26px rgba(43,22,80,.12), 0 38px 60px rgba(74,42,124,.2); }
+.cat-card:hover, .rec:hover { transform: perspective(900px) translateY(-10px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 2px 4px rgba(43,22,80,.06), 0 16px 26px rgba(43,22,80,.12), 0 38px 60px rgba(74,42,124,.2); }
+.stat-grid > div:hover, .pillars.light li:hover { transform: translateY(-10px); box-shadow: 0 2px 4px rgba(43,22,80,.06), 0 16px 26px rgba(43,22,80,.12), 0 32px 50px rgba(74,42,124,.18); }
+.card, .dir { --rx: 0deg; --ry: 0deg; }
+.card:hover .btn, .card:hover .add { box-shadow: 0 6px 14px rgba(156,26,62,.2); }
+
+/* ===== pinned sections ===== */
+.pin { position: relative; --hh: 72px; }
+.pin-stick { position: sticky; top: var(--hh); height: calc(100vh - var(--hh)); height: calc(100svh - var(--hh)); overflow: hidden; }
+.story-pin { height: 440vh; background: var(--night); color: #F1E8FF; }
+.pin-bg i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+.pin-bg i.on { opacity: 1; }
+.pin-bg i:nth-child(1) { background: radial-gradient(900px 600px at 80% 30%, #6B3FA8 0%, transparent 60%), linear-gradient(160deg, #2B1650, #3B1D6B); }
+.pin-bg i:nth-child(2) { background: radial-gradient(900px 600px at 20% 70%, #B3318A 0%, transparent 62%), linear-gradient(160deg, #2B1650, #4A1A55); }
+.pin-bg i:nth-child(3) { background: radial-gradient(900px 600px at 80% 70%, #E8662C 0%, transparent 60%), linear-gradient(160deg, #3A1646, #5A1E3A); }
+.pin-bg i:nth-child(4) { background: radial-gradient(900px 600px at 50% 30%, #9C1A3E 0%, transparent 62%), linear-gradient(160deg, #2B1650, #4A2A7C); }
+.pin-grid { position: relative; height: 100%; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.pin-text { position: relative; display: grid; align-content: center; }
+.pin-text .eyebrow { color: var(--gold); }
+.chaps { display: grid; }
+.chap { grid-area: 1 / 1; opacity: 0; transform: translateY(46px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.chap.on { opacity: 1; transform: none; pointer-events: auto; }
+.chap.past { transform: translateY(-46px); }
+.chap .num { display: block; font-family: var(--display); font-size: clamp(76px, 11vw, 150px); line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--gold); margin-bottom: 6px; }
+.chap h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.1; color: #fff; margin: 0 0 16px; }
+.chap p { font-size: 19px; max-width: 30em; color: #E4D8F7; margin: 0; }
+.pin-rail { display: flex; gap: 10px; margin-top: 34px; }
+.pin-rail span { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.2); overflow: hidden; }
+.pin-rail span i { display: block; height: 100%; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.pin-visual { position: relative; height: min(100%, 560px); max-height: 100%; aspect-ratio: 4 / 5; justify-self: center; }
+.pv { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; clip-path: inset(100% 0 0 0 round 26px); transition: clip-path 1s cubic-bezier(.7,0,.2,1); box-shadow: 0 30px 60px rgba(0,0,0,.4); border: 6px solid rgba(255,255,255,.92); background: #fff; }
+.pv.on, .pv.past { clip-path: inset(0 0 0 0 round 26px); }
+.pv img { width: 100%; height: 100%; object-fit: cover; max-width: none; transform: scale(var(--s, 1.2)); }
+.pin-ring { position: absolute; inset: -26px; border: 2px dashed rgba(228,166,42,.55); border-radius: 50%; pointer-events: none; }
+.pin-tag { position: absolute; left: -18px; bottom: 28px; z-index: 5; background: var(--gold); color: #2B1650; font-weight: 700; padding: 8px 16px; border-radius: 40px; font-size: 14px; box-shadow: 0 10px 20px rgba(0,0,0,.3); }
+
+/* ===== 3D spice market ===== */
+.world-pin { height: 520vh; background: #14082B; color: #fff; }
+.world-pin .pin-stick { background: radial-gradient(ellipse at 50% 45%, #4A2A7C 0%, #1E0E3D 55%, #0F0620 100%); }
+.stage { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 46%; overflow: hidden; }
+.cam { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50% 1000px; will-change: transform; }
+.plane { position: absolute; left: 50%; top: 50%; }
+.p-floor { background: radial-gradient(ellipse at 50% 50%, rgba(255,190,110,.22), transparent 70%), linear-gradient(90deg, rgba(0,0,0,.34) 3px, transparent 3px) 0 0 / 150px 150px, linear-gradient(0deg, rgba(0,0,0,.34) 3px, transparent 3px) 0 0 / 150px 150px, linear-gradient(#B25A33, #86371F); }
+.p-ceil { background: linear-gradient(90deg, rgba(0,0,0,.4) 4px, transparent 4px) 0 0 / 220px 100%, linear-gradient(#2A1238, #1A0B2B); }
+.p-wall { background-color: #3A1D63; background-image: var(--tile), linear-gradient(180deg, #43226F, #2B1650); background-size: 400px 220px, 100% 100%; background-repeat: repeat, no-repeat; box-shadow: inset 0 0 160px rgba(0,0,0,.55); }
+.p-back { background: radial-gradient(ellipse at 50% 50%, #7A3FA8, #2B1650 72%); display: grid; place-items: center; text-align: center; color: #fff; }
+.p-back img { width: 34%; height: auto; max-width: none; filter: drop-shadow(0 0 28px rgba(255,200,120,.8)); background: #fff; border-radius: 50%; padding: 10px; }
+.p-back b { font-family: var(--display); font-weight: 400; font-size: 64px; margin-top: 14px; display: block; text-shadow: 0 0 30px rgba(255,200,120,.7); }
+.p-pool { background: radial-gradient(closest-side, rgba(255,205,120,.5), rgba(255,170,80,.14) 58%, transparent 72%); }
+.p-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent 74%); }
+.it { position: absolute; left: 50%; top: 50%; will-change: opacity, filter; }
+.it-card { border: 8px solid #F4E6C4; border-radius: 10px; background: #F4E6C4; overflow: hidden; box-shadow: 0 0 0 2px #B88A2E, 0 14px 30px rgba(0,0,0,.5); position: relative; }
+.it-card img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.it-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.34), transparent 38%, transparent 70%, rgba(255,230,170,.18)); }
+.it-ped { margin: 0 auto; width: 88%; background: linear-gradient(#9A5A2E, #6B3A1C 40%, #4F2A14); border-top: 3px solid #C98B4E; display: grid; place-items: center; box-shadow: 0 10px 18px rgba(0,0,0,.5); }
+.it-ped span { font-family: var(--display); color: #F6E3B4; letter-spacing: .04em; text-align: center; padding: 0 6px; line-height: 1.1; text-shadow: 0 1px 0 rgba(0,0,0,.6); }
+.mote { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle, #FFE9B0, rgba(255,210,130,0) 70%); animation: mote 9s ease-in-out infinite alternate; }
+@keyframes mote { from { translate: 0 0; opacity: .25; } to { translate: 18px -34px; opacity: .9; } }
+.shafts { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: repeating-linear-gradient(104deg, transparent 0 110px, rgba(255,214,140,.085) 150px, transparent 230px 330px); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%); mask-image: linear-gradient(to bottom, #000, transparent 75%); animation: shaft 14s ease-in-out infinite alternate; }
+@keyframes shaft { from { transform: translateX(-4%); opacity: .6; } to { transform: translateX(4%); opacity: 1; } }
+.vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(10,4,24,.78) 100%); }
+.hud { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: auto 1fr auto; padding: 26px clamp(18px, 4vw, 56px) 30px; }
+.hud .eyebrow { color: var(--gold); }
+.hud .cap { align-self: end; justify-self: center; text-align: center; }
+.w-num { font-weight: 700; letter-spacing: .18em; color: var(--gold); font-size: 14px; }
+.w-name { font-family: var(--display); font-size: clamp(30px, 5vw, 58px); line-height: 1.05; text-shadow: 0 4px 24px rgba(0,0,0,.6); transition: opacity .3s; }
+.w-cta { pointer-events: auto; display: inline-block; margin-top: 14px; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; }
+.w-cta.on { opacity: 1; transform: none; }
+.w-bar { height: 4px; background: rgba(255,255,255,.16); border-radius: 4px; margin-top: 22px; overflow: hidden; }
+.w-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--orange)); transform: scaleX(0); transform-origin: left; }
+.w-hint { position: absolute; left: 50%; bottom: 120px; translate: -50% 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #F3E3BE; transition: opacity .4s; animation: hintbob 1.8s ease-in-out infinite; }
+@keyframes hintbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.world-pin.is-static { height: auto; }
+.aura { position: fixed; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; pointer-events: none; z-index: 3; background: radial-gradient(circle, rgba(232,102,44,.16), rgba(228,166,42,.08) 40%, transparent 70%); opacity: 0; transition: opacity .4s; will-change: transform; }
+.aura.on { opacity: 1; }
+.marquee { will-change: transform; }
+
+@media (max-width: 820px) {
+  .pin-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 40%) minmax(0, 1fr); gap: 14px; padding-top: 12px; }
+  .pin-visual { order: -1; height: 100%; aspect-ratio: auto; width: 100%; min-width: 0; }
+  .pin-text { min-width: 0; }
+  .pin-ring, .pin-tag { display: none; }
+  .chap .num { font-size: 64px; }
+  .chap h2 { font-size: 28px; margin-bottom: 10px; }
+  .chap p { font-size: 16.5px; }
+  .pin-rail { margin-top: 18px; }
+  .world-pin { height: 440vh; }
+  .p-back b { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mote, .shafts, .w-hint { animation: none; }
+  .pv, .chap { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -612,6 +708,32 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
   </div>
 </section>
 
+<section class="pin story-pin" id="journey" aria-label="From the field to your kitchen">
+  <div class="pin-stick">
+    <div class="pin-bg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="wrap pin-grid">
+      <div class="pin-text">
+        <p class="eyebrow">From the field to your kitchen</p>
+        <div class="chaps">
+          <article class="chap on"><span class="num">01</span><h2>It begins with the farmer</h2><p>Every HTI product starts on an Indian farm. Greater financial support for farmers and care for their interests is where our story starts.</p></article>
+          <article class="chap"><span class="num">02</span><h2>Best quality, always</h2><p>Whole spices, ground spices and plant-based jaggery, held to the best quality we can offer. Made in India, for India and the world.</p></article>
+          <article class="chap"><span class="num">03</span><h2>Genuine pricing</h2><p>Fair for the farmer, fair for your kitchen. Supporting the rural economy and swadeshi means pricing that stays honest.</p></article>
+          <article class="chap"><span class="num">04</span><h2>To your door, anywhere</h2><p>Order online across India or from overseas. National and international trade enquiries are welcome, with no minimum order quantity.</p></article>
+        </div>
+        <div class="pin-rail" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      </div>
+      <div class="pin-visual" aria-hidden="true">
+        <div class="pin-ring"></div>
+        <figure class="pv on" style="margin:0"><img src="img/haldi.jpg" alt=""></figure>
+        <figure class="pv" style="margin:0"><img src="img/jeera.jpg" alt=""></figure>
+        <figure class="pv" style="margin:0"><img src="img/jaggery.jpg" alt=""></figure>
+        <figure class="pv" style="margin:0"><img src="img/elaichi.jpg" alt=""></figure>
+        <span class="pin-tag">Swadeshi · Made in India</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section tint" id="ranges">
   <div class="wrap">
     <div class="head">
@@ -631,6 +753,25 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
     <span>Swadeshi</span><i>✦</i><span>Made in India</span><i>✦</i><span>Farmers first</span><i>✦</i><span>Genuine pricing</span><i>✦</i><span>No minimum order</span><i>✦</i>
   </div>
 </div>
+
+<section class="pin world-pin" id="market" aria-label="Walk through the HTI spice market, a 3D scene">
+  <div class="pin-stick">
+    <div class="stage" aria-hidden="true"><div class="cam"></div></div>
+    <div class="shafts" aria-hidden="true"></div>
+    <div class="vig" aria-hidden="true"></div>
+    <div class="hud">
+      <div><p class="eyebrow">Walk through the HTI spice market</p></div>
+      <div></div>
+      <div class="cap">
+        <div class="w-num">01 / 12</div>
+        <div class="w-name">Haldi</div>
+        <a class="btn btn-light w-cta" href="#shop">Browse the full range</a>
+        <div class="w-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="w-hint" aria-hidden="true">Scroll to walk in</div>
+    </div>
+  </div>
+</section>
 
 <section class="section stats">
   <div class="wrap">
@@ -1302,13 +1443,13 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
   /* gentle 3D tilt on cards */
   if (!reduced && matchMedia('(hover: hover)').matches) {
     document.addEventListener('mousemove', function (e) {
-      var c = e.target.closest && e.target.closest('.cat-card, .rec');
+      var c = e.target.closest && e.target.closest('.card, .cat-card, .rec, .dir');
       if (!c) return;
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       c.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
     });
     document.addEventListener('mouseout', function (e) {
-      var c = e.target.closest && e.target.closest('.cat-card, .rec');
+      var c = e.target.closest && e.target.closest('.card, .cat-card, .rec, .dir');
       if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
     });
   }
@@ -1385,6 +1526,7 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
   var toTop = $('#toTop'), toRing = $('#toTopRing');
   function extraScroll(maxScroll) {
     if (!toTop) return;
+    if (typeof pinsUpdate === 'function') pinsUpdate();
     var vh = window.innerHeight;
     if (!reduced) parEls.forEach(function (p) {
       var r = p[0].getBoundingClientRect();
@@ -1438,6 +1580,163 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
   form.addEventListener('submit', function () {
     setTimeout(function () { if ($('#result').classList.contains('show')) burst(form.querySelector('button[type="submit"]')); }, 30);
   });
+
+
+  /* ---------- pinned journey, 3D spice market, aura, marquee skew ---------- */
+  function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  var hdr = document.querySelector('header.site');
+  function setHH() { if (hdr) document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px'); }
+  setHH();
+  function pinProgress(pin) {
+    var r = pin.getBoundingClientRect(), hh = hdr ? hdr.offsetHeight : 0;
+    var total = pin.offsetHeight - (window.innerHeight - hh);
+    return total > 0 ? clamp01(-(r.top - hh) / total) : 0;
+  }
+
+  var journey = (function () {
+    var pin = document.getElementById('journey'); if (!pin) return function () {};
+    var chaps = qa('.chap', pin), pvs = qa('.pv', pin), bgs = qa('.pin-bg i', pin), rails = qa('.pin-rail span i', pin), ring = pin.querySelector('.pin-ring');
+    var last = -1;
+    return function () {
+      if (!pin.offsetParent) return;
+      var p = pinProgress(pin), n = chaps.length, idx = Math.min(n - 1, Math.floor(p * n)), loc = p * n - idx;
+      if (idx !== last) {
+        last = idx;
+        chaps.forEach(function (c, i) { c.classList.toggle('on', i === idx); c.classList.toggle('past', i < idx); });
+        pvs.forEach(function (v, i) { v.classList.toggle('on', i === idx); v.classList.toggle('past', i < idx); });
+        bgs.forEach(function (b, i) { b.classList.toggle('on', i === idx); });
+      }
+      rails.forEach(function (r, i) { r.style.transform = 'scaleX(' + (i < idx ? 1 : i === idx ? loc : 0).toFixed(3) + ')'; });
+      if (!reduced) {
+        pvs[idx].querySelector('img').style.setProperty('--s', (1.22 - loc * .2).toFixed(3));
+        if (ring) ring.style.transform = 'rotate(' + (p * 300).toFixed(1) + 'deg)';
+      }
+    };
+  })();
+
+  var world = (function () {
+    var pin = document.getElementById('market'); if (!pin) return { update: function () {} };
+    var stage = pin.querySelector('.stage'), cam = pin.querySelector('.cam');
+    var nameEl = pin.querySelector('.w-name'), numEl = pin.querySelector('.w-num'), bar = pin.querySelector('.w-bar i'), hint = pin.querySelector('.w-hint'), cta = pin.querySelector('.w-cta');
+    var ITEMS = [['haldi', 'Haldi'], ['jaggery', 'Plant-based jaggery'], ['kalanamak', 'Kala namak'], ['misri', 'Misri'], ['dhania', 'Dhania'], ['jeera', 'Jeera'],
+      ['saunf', 'Saunf'], ['methi', 'Methi'], ['elaichi', 'Elaichi'], ['pepper', 'Black pepper'], ['dalchini', 'Dalchini'], ['amchur', 'Amchur']];
+    var TILE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220'%3E%3Crect y='196' width='400' height='24' fill='%235A2D17'/%3E%3Crect y='196' width='400' height='4' fill='%23A8602F'/%3E" +
+      [[14, 44, 70, '%23E4A62A'], [66, 36, 54, '%239C1A3E'], [110, 50, 84, '%23E8662C'], [170, 40, 60, '%23B3318A'], [222, 46, 76, '%236B43A3'], [278, 38, 50, '%23D9C9A0'], [326, 52, 88, '%23C46A1C']].map(function (j) {
+        var x = j[0], w = j[1], h = j[2], c = j[3], y = 196 - h;
+        return "%3Crect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' rx='6' fill='" + c + "'/%3E%3Crect x='" + (x + 4) + "' y='" + (y - 8) + "' width='" + (w - 8) + "' height='10' rx='2' fill='%232B1650'/%3E%3Crect x='" + (x + 6) + "' y='" + (y + 6) + "' width='6' height='" + Math.round(h * .6) + "' rx='3' fill='white' opacity='.25'/%3E%3Crect x='" + (x + 8) + "' y='" + (y + h * .45) + "' width='" + (w - 16) + "' height='18' rx='2' fill='%23F6EAD3' opacity='.85'/%3E";
+      }).join('') + "%3C/svg%3E\")";
+    pin.style.setProperty('--tile', TILE);
+    var items = [], camZ = 0, targetZ = 0, maxZ = 1, mx = 0, my = 0, tx = 0, ty = 0, live = false, raf = 0, W = 400, curP = 0;
+    var NS = reduced;
+
+    function plane(cls, w, h, tf) {
+      var d = document.createElement('div'); d.className = 'plane ' + cls;
+      d.style.cssText = 'width:' + w + 'px;height:' + h + 'px;margin-left:' + (-w / 2) + 'px;margin-top:' + (-h / 2) + 'px;transform:' + tf;
+      cam.appendChild(d); return d;
+    }
+    function build() {
+      var vw = stage.clientWidth, vh = stage.clientHeight; if (!vw) return;
+      cam.innerHTML = ''; items = [];
+      W = Math.max(230, Math.min(520, vw * .4));
+      var H = Math.max(230, Math.min(330, vh * .46)), S = Math.max(130, Math.min(240, vw * .19));
+      var DZ = S * 1.6, Z0 = 520, n = ITEMS.length, last = Z0 + (n - 1) * DZ, backZ = last + 480, L = backZ + 1000, zc = (1000 - backZ) / 2;
+      maxZ = last - 300;
+      plane('p-floor', W * 2, L, 'translate3d(0,' + H + 'px,' + zc + 'px) rotateX(90deg)');
+      plane('p-ceil', W * 2, L, 'translate3d(0,' + (-H) + 'px,' + zc + 'px) rotateX(-90deg)');
+      plane('p-wall', L, H * 2, 'translate3d(' + (-W) + 'px,0,' + zc + 'px) rotateY(90deg)');
+      plane('p-wall', L, H * 2, 'translate3d(' + W + 'px,0,' + zc + 'px) rotateY(-90deg)');
+      var back = plane('p-back', W * 2, H * 2, 'translate3d(0,0,' + (-backZ) + 'px)');
+      back.innerHTML = '<div><img src="mark.png" alt=""><b>Hidden Taste of India</b></div>';
+      ITEMS.forEach(function (it, i) {
+        var side = i % 2 ? 1 : -1, z = -(Z0 + i * DZ), x = side * W * .56, ang = -side * 20, pedH = S * .42, cardH = S * 1.08, total = cardH + pedH;
+        plane('p-pool', S * 3.4, S * 3.4, 'translate3d(' + x + 'px,' + (H - 2) + 'px,' + z + 'px) rotateX(90deg)');
+        plane('p-shadow', S * 1.5, S * .75, 'translate3d(' + x + 'px,' + (H - 4) + 'px,' + z + 'px) rotateX(90deg)');
+        var d = document.createElement('div'); d.className = 'it';
+        d.style.cssText = 'width:' + S + 'px;height:' + total + 'px;margin-left:' + (-S / 2) + 'px;margin-top:' + (-total / 2) + 'px;transform:translate3d(' + x + 'px,' + (H - total / 2) + 'px,' + z + 'px) rotateY(' + ang + 'deg)';
+        d.innerHTML = '<div class="it-card" style="height:' + cardH + 'px"><img src="' + PHOTOS[it[0]] + '" alt="" loading="lazy"></div><div class="it-ped" style="height:' + pedH + 'px"><span style="font-size:' + Math.round(S * .105) + 'px">' + it[1] + '</span></div>';
+        cam.appendChild(d); items.push({ el: d, z: z });
+      });
+      for (var k = 0; k < 70; k++) {
+        var m = document.createElement('div'); m.className = 'mote';
+        m.style.cssText = 'transform:translate3d(' + ((Math.random() * 2 - 1) * W * .9).toFixed(0) + 'px,' + ((Math.random() * 2 - 1) * H * .9).toFixed(0) + 'px,' + (-Math.random() * backZ + 500).toFixed(0) + 'px);animation-delay:' + (-Math.random() * 9).toFixed(1) + 's;animation-duration:' + (7 + Math.random() * 7).toFixed(1) + 's';
+        cam.appendChild(m);
+      }
+      step(true);
+    }
+    function step(force) {
+      if (!items.length) return;
+      camZ += (targetZ - camZ) * (force ? 1 : .12);
+      mx += (tx - mx) * .06; my += (ty - my) * .06;
+      var sway = Math.sin(curP * Math.PI * 4) * W * .1;
+      cam.style.transform = 'translate3d(' + (-sway).toFixed(1) + 'px,0,' + camZ.toFixed(1) + 'px) rotateX(' + (-my * 3).toFixed(2) + 'deg) rotateY(' + (mx * 5).toFixed(2) + 'deg)';
+      var best = 0, bd = 1e9;
+      items.forEach(function (it, i) {
+        var dist = 1000 - (camZ + it.z), o = clamp01((3300 - dist) / 1400);
+        if (dist < 520) o = Math.min(o, clamp01((dist - 300) / 220));
+        var br = .6 + .4 * clamp01(1 - Math.abs(dist - 1150) / 1800), bl = clamp01((dist - 1700) / 800) * 2.4;
+        it.el.style.opacity = o.toFixed(3);
+        it.el.style.filter = 'brightness(' + br.toFixed(2) + ')' + (bl > .15 ? ' blur(' + bl.toFixed(1) + 'px)' : '');
+        var dd = Math.abs(dist - 1250); if (dist > 450 && dd < bd) { bd = dd; best = i; }
+      });
+      var nm = ITEMS[best][1];
+      if (nameEl.textContent !== nm) nameEl.textContent = nm;
+      var nn = (best < 9 ? '0' : '') + (best + 1) + ' / ' + ITEMS.length; if (numEl.textContent !== nn) numEl.textContent = nn;
+    }
+    function tick() {
+      if (!live) { raf = 0; return; }
+      step(false);
+      raf = requestAnimationFrame(tick);
+    }
+    function update() {
+      if (!pin.offsetParent) return;
+      curP = NS ? .2 : pinProgress(pin);
+      targetZ = curP * maxZ;
+      bar.style.transform = 'scaleX(' + curP.toFixed(3) + ')';
+      hint.style.opacity = curP > .03 ? 0 : 1;
+      cta.classList.toggle('on', curP > .965);
+      if (NS) step(true);
+    }
+    if (NS) pin.classList.add('is-static');
+    if ('IntersectionObserver' in window && !NS) {
+      new IntersectionObserver(function (es) {
+        live = es[0].isIntersecting;
+        if (live && !raf) raf = requestAnimationFrame(tick);
+      }, { rootMargin: '200px 0px' }).observe(pin);
+    }
+    if (!NS && matchMedia('(hover: hover)').matches) {
+      pin.addEventListener('mousemove', function (e) {
+        var r = stage.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2;
+      });
+      pin.addEventListener('mouseleave', function () { tx = 0; ty = 0; });
+    }
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { setHH(); build(); update(); }, 150); });
+    build(); update();
+    return { update: update };
+  })();
+
+  /* cursor aura (desktop) */
+  if (!reduced && matchMedia('(hover: hover)').matches) {
+    var aura = document.createElement('div'); aura.className = 'aura'; aura.setAttribute('aria-hidden', 'true'); document.body.appendChild(aura);
+    var ax = 0, ay = 0, bx = 0, by = 0, arun = false;
+    function aloop() { ax += (bx - ax) * .14; ay += (by - ay) * .14; aura.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px)'; if (Math.abs(bx - ax) + Math.abs(by - ay) > .5) requestAnimationFrame(aloop); else arun = false; }
+    document.addEventListener('mousemove', function (e) { bx = e.clientX; by = e.clientY; aura.classList.add('on'); if (!arun) { arun = true; requestAnimationFrame(aloop); } });
+    document.addEventListener('mouseleave', function () { aura.classList.remove('on'); });
+  }
+
+  /* marquee leans with scroll speed */
+  var mq = document.querySelector('.marquee'), lastY = window.scrollY, sk = 0, skRun = false;
+  function skLoop() {
+    sk *= .9; if (mq) mq.style.transform = 'skewY(' + sk.toFixed(2) + 'deg)';
+    if (Math.abs(sk) > .02) requestAnimationFrame(skLoop); else { skRun = false; if (mq) mq.style.transform = ''; }
+  }
+  function pinsUpdate() {
+    if (typeof journey !== 'function' || !world) return;
+    journey(); world.update();
+    var y = window.scrollY, v = y - lastY; lastY = y;
+    if (!reduced && mq && Math.abs(v) > 2) { sk = Math.max(-3, Math.min(3, v * .12)); if (!skRun) { skRun = true; requestAnimationFrame(skLoop); } }
+  }
 
   window.addEventListener('hashchange', route);
   route();
