@@ -611,6 +611,47 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
 .dir:hover .avatar { transform: perspective(400px) rotateY(180deg) scale(1.06); }
 .avatar { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
 @media (prefers-reduced-motion: reduce) { .rv.pre, .stat-grid > div.rv.pre, .pillars li.rv.pre { transform: none; } .hero .slide-text { transform: none; } }
+
+/* ===== search, language, WhatsApp, 3D mode ===== */
+.shop-tools { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 30px; }
+.shop-tools .filters { margin: 0; flex: 1 1 auto; }
+.search { position: relative; flex: 0 1 320px; min-width: 230px; }
+.search input { width: 100%; min-height: 46px; border-radius: 999px; border: 2px solid var(--line); padding: 0 46px 0 46px; font: 500 15.5px var(--body); background: #fff; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.search input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px rgba(74,42,124,.14); }
+.search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.search svg { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: var(--purple); pointer-events: none; }
+.search button { position: absolute; right: 8px; top: 50%; translate: 0 -50%; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--tint); color: var(--purple); font-size: 20px; line-height: 1; cursor: pointer; }
+.noresult { border: 2px dashed #B9A9CF; border-radius: 18px; padding: 28px; text-align: center; color: var(--muted); background: #FAF7FF; margin-bottom: 20px; }
+.noresult button { margin-left: 8px; border: 0; background: none; color: var(--crimson); font: 700 15px var(--body); text-decoration: underline; cursor: pointer; }
+#grid.searching .card { animation: none; }
+.lang-btn { margin-left: auto; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--purple); background: #fff; color: var(--purple); font: 700 15px var(--body); cursor: pointer; box-shadow: 0 3px 0 rgba(74,42,124,.35); transition: transform .15s, box-shadow .15s; }
+.lang-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(74,42,124,.35); }
+.lang-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(74,42,124,.35); }
+.lang-btn + .menu-toggle { margin-left: 0; }
+html[lang="hi"] .local { display: none; }
+html[lang="hi"] * { letter-spacing: normal !important; }
+.wa { position: fixed; left: 18px; bottom: 18px; z-index: 40; display: flex; align-items: center; height: 56px; min-width: 56px; padding: 0 13px; border-radius: 999px; background: #25D366; color: #fff; text-decoration: none; font: 700 15px var(--body); box-shadow: 0 4px 0 #128C4B, 0 12px 24px rgba(0,0,0,.25); transition: transform .2s, box-shadow .2s; }
+.wa svg { width: 30px; height: 30px; flex: none; }
+.wa span { max-width: 0; opacity: 0; white-space: nowrap; overflow: hidden; transition: max-width .35s ease, opacity .3s, margin .35s; }
+.wa:hover, .wa:focus-visible { transform: translateY(-3px); box-shadow: 0 7px 0 #128C4B, 0 16px 28px rgba(0,0,0,.28); }
+.wa:hover span, .wa:focus-visible span { max-width: 220px; opacity: 1; margin-left: 10px; }
+.wa:active { transform: translateY(3px); box-shadow: 0 1px 0 #128C4B; }
+.wa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #25D366; animation: waPing 2.8s ease-out infinite; pointer-events: none; }
+@keyframes waPing { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wa::after { animation: none; display: none; } }
+@media (max-width: 960px) { .wa { height: 50px; min-width: 50px; left: 12px; bottom: 12px; } .lang-btn { margin-left: auto; } }
+
+.gl-wrap { position: absolute; inset: 0; }
+.gl-wrap .gl { width: 100%; height: 100%; display: block; }
+.world-pin[data-mode="real"] .stage { display: none; }
+.world-pin:not([data-mode="real"]) .gl-wrap { display: none; }
+.hud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.w-mode { pointer-events: auto; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(20,8,43,.62); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+.w-mode button { border: 0; border-radius: 999px; min-height: 34px; padding: 0 14px; background: transparent; color: #E9DDF8; font: 600 13.5px var(--body); cursor: pointer; }
+.w-mode button[aria-pressed="true"] { background: var(--gold); color: #2B1650; }
+.w-mode button:disabled { opacity: .4; cursor: not-allowed; }
+.gl-load { position: absolute; inset: 0; display: grid; place-items: center; color: #F3E3BE; font-size: 18px; letter-spacing: .06em; background: radial-gradient(ellipse at 50% 45%, rgba(74,42,124,.7), rgba(15,6,32,.95)); z-index: 2; }
+.gl-load[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -625,6 +666,7 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
       <img src="mark.png" alt="" width="50" height="47">
       <span>Hidden Taste<small>of India</small></span>
     </a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language" data-no-i18n>हिन्दी</button>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
       <a class="link" href="#about">About</a>
@@ -793,13 +835,16 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
   </div>
 </div>
 
-<section class="pin world-pin" id="market" aria-label="Walk through the HTI spice market, a 3D scene">
+<section class="pin world-pin" id="market" data-mode="real" aria-label="Walk through the HTI spice market, a 3D scene">
   <div class="pin-stick">
+    <div class="gl-wrap" aria-hidden="true"></div>
     <div class="stage" aria-hidden="true"><div class="cam"></div></div>
     <div class="shafts" aria-hidden="true"></div>
     <div class="vig" aria-hidden="true"></div>
+    <div class="gl-load" hidden>Loading the 3D shop…</div>
     <div class="hud">
-      <div><p class="eyebrow">Walk through the HTI spice market</p></div>
+      <div class="hud-top"><p class="eyebrow">Walk through the HTI spice market</p>
+        <div class="w-mode" role="group" aria-label="3D view"><button type="button" data-mode="real" aria-pressed="true">Realistic 3D</button><button type="button" data-mode="classic" aria-pressed="false">Classic</button></div></div>
       <div></div>
       <div class="cap">
         <div class="w-num">01 / 14</div>
@@ -832,7 +877,11 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
       </div>
       <p class="lead">Add anything to your enquiry list and send it to us. Online ordering is on its way.</p>
     </div>
-    <div class="filters" role="group" aria-label="Filter products by category" id="filters"></div>
+    <div class="shop-tools">
+      <div class="filters" role="group" aria-label="Filter products by category" id="filters"></div>
+      <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search spices, salts, jaggery…" aria-label="Search products" autocomplete="off"><button type="button" id="qClear" aria-label="Clear search" hidden data-no-i18n>×</button></div>
+    </div>
+    <div class="noresult" id="noResult" hidden><span>No products match your search.</span> <button type="button" id="noClear">Clear search</button></div>
     <div class="grid" id="grid" aria-live="polite"></div>
 
     <!-- PLACEHOLDER: CART AND CHECKOUT. Replace this block when online ordering is ready. -->
@@ -1078,10 +1127,13 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
 </footer>
 
 
+<a class="wa" id="waBtn" href="https://wa.me/919936223360" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z" fill="#fff"/><path fill="#25D366" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg><span>Chat on WhatsApp</span></a>
+
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#fff" stroke="#E7DCCD" stroke-width="3"/><circle id="toTopRing" cx="26" cy="26" r="22" fill="none" stroke="#9C1A3E" stroke-width="3" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 26 26)"/><path d="M19 29l7-7 7 7" fill="none" stroke="#2B1650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
+<script src="lang-hi.js"></script>
 <script>
 (function () {
   var CATS = [
@@ -1262,6 +1314,7 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  function nzs(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
   function renderFilters() {
     var all = [{ id: 'all', name: 'All products' }].concat(CATS);
     $('#filters').innerHTML = all.map(function (c) {
@@ -1270,7 +1323,15 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
   }
 
   function renderGrid() {
-    var list = P.filter(function (p) { return activeCat === 'all' || p.cat === activeCat; });
+    var qEl = $('#q'), qv = qEl ? nzs(qEl.value).toLowerCase() : '', HD = window.HTI_HI || {};
+    var list = P.filter(function (p) {
+      if (!(activeCat === 'all' || p.cat === activeCat)) return false;
+      if (!qv) return true;
+      var cn = catName(p.cat), hay = [p.name, p.local, p.desc, cn, p.id, HD[p.name], HD[p.desc], HD[cn]].join(' ').toLowerCase();
+      return qv.split(' ').every(function (t) { return hay.indexOf(t) > -1; });
+    });
+    if ($('#noResult')) $('#noResult').hidden = list.length > 0;
+    if ($('#qClear')) $('#qClear').hidden = !qv;
     $('#grid').innerHTML = list.map(function (p) {
       var on = picked.indexOf(p.id) > -1;
       return '<article class="card">' +
@@ -1675,7 +1736,9 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
       }).join('') + "%3C/svg%3E\")";
     pin.style.setProperty('--tile', TILE);
     var items = [], camZ = 0, targetZ = 0, maxZ = 1, mx = 0, my = 0, tx = 0, ty = 0, live = false, raf = 0, W = 400, curP = 0;
-    var NS = reduced;
+    var NS = reduced, mode = 'real';
+    try { if (localStorage.getItem('hti-shop-mode') === 'classic') mode = 'classic'; } catch (e) {}
+    pin.setAttribute('data-mode', mode);
 
     function plane(cls, w, h, tf) {
       var d = document.createElement('div'); d.className = 'plane ' + cls;
@@ -1731,7 +1794,7 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
       var nn = (best < 9 ? '0' : '') + (best + 1) + ' / ' + ITEMS.length; if (numEl.textContent !== nn) numEl.textContent = nn;
     }
     function tick() {
-      if (!live) { raf = 0; return; }
+      if (!live || mode !== 'classic') { raf = 0; return; }
       step(false);
       raf = requestAnimationFrame(tick);
     }
@@ -1739,25 +1802,56 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
       if (!pin.offsetParent) return;
       curP = NS ? .2 : pinProgress(pin);
       targetZ = curP * maxZ;
+      if (glApi) glApi.setProgress(curP);
       bar.style.transform = 'scaleX(' + curP.toFixed(3) + ')';
       hint.style.opacity = curP > .03 ? 0 : 1;
       cta.classList.toggle('on', curP > .965);
-      if (NS) step(true);
+      if (NS) { step(true); if (glApi) glApi.still(); }
     }
     if (NS) pin.classList.add('is-static');
-    if ('IntersectionObserver' in window && !NS) {
+    var inView = false;
+    if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        live = es[0].isIntersecting;
-        if (live && !raf) raf = requestAnimationFrame(tick);
-      }, { rootMargin: '200px 0px' }).observe(pin);
+        inView = es[0].isIntersecting; live = inView && !NS;
+        if (inView && mode === 'real') ensureGL();
+        if (live && mode === 'classic' && !raf) raf = requestAnimationFrame(tick);
+        syncGL();
+      }, { rootMargin: '700px 0px' }).observe(pin);
     }
     if (!NS && matchMedia('(hover: hover)').matches) {
       pin.addEventListener('mousemove', function (e) {
         var r = stage.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2;
+        tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; if (glApi) glApi.setPointer(tx, ty);
       });
-      pin.addEventListener('mouseleave', function () { tx = 0; ty = 0; });
+      pin.addEventListener('mouseleave', function () { tx = 0; ty = 0; if (glApi) glApi.setPointer(0, 0); });
     }
+    var glWrap = pin.querySelector('.gl-wrap'), glLoad = pin.querySelector('.gl-load'), glApi = null, glState = 'idle';
+    var modeBtns = qa('.w-mode button', pin);
+    function glItems() { return ITEMS.map(function (it) { var pr = byId(it[0]); return { id: it[0], name: it[1], color: pr && pr.color }; }); }
+    function onGLIndex(i) { var nm = ITEMS[i][1]; if (nameEl.textContent !== nm) nameEl.textContent = nm; var nn = (i < 9 ? '0' : '') + (i + 1) + ' / ' + ITEMS.length; if (numEl.textContent !== nn) numEl.textContent = nn; }
+    function syncGL() { if (glApi) glApi.setActive(inView && mode === 'real' && !NS); }
+    function ensureGL() {
+      if (glState !== 'idle') return;
+      glState = 'loading'; glLoad.hidden = false;
+      import('./shop3d.js').then(function (m) {
+        glApi = m.start({ mount: glWrap, items: glItems(), photoBase: 'img/', logo: 'mark.png', onIndex: onGLIndex, onReady: function () { glLoad.hidden = true; } });
+        glState = 'ready'; glApi.setProgress(curP); syncGL(); if (NS) glApi.still();
+        setTimeout(function () { glLoad.hidden = true; }, 6000);
+      }).catch(function (err) {
+        glState = 'failed'; glLoad.hidden = true; if (window.console) console.warn('3D shop unavailable, using classic view', err);
+        setMode('classic', true); if (modeBtns[0]) { modeBtns[0].disabled = true; modeBtns[0].title = '3D is not available on this device'; }
+      });
+    }
+    function setMode(m, noSave) {
+      mode = m; pin.setAttribute('data-mode', m);
+      modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
+      if (!noSave) { try { localStorage.setItem('hti-shop-mode', m); } catch (e) {} }
+      if (m === 'real') ensureGL();
+      if (m === 'classic') { glLoad.hidden = true; if (live && !raf) raf = requestAnimationFrame(tick); if (NS) step(true); }
+      syncGL();
+    }
+    modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { setHH(); build(); update(); }, 150); });
     build(); update();
     return { update: update };
@@ -1827,6 +1921,76 @@ nav.main a.link:hover::after, nav.main a.link.nav-on::after { transform: scaleX(
     });
     heroEl.addEventListener('mouseleave', function () { heroEl.style.setProperty('--hy', 0); heroEl.style.setProperty('--hx', 0); });
   }
+
+  /* ---------- product search wiring ---------- */
+  (function () {
+    var qEl = $('#q'), qt; if (!qEl) return;
+    function clearQ() { qEl.value = ''; renderGrid(); qEl.focus(); }
+    qEl.addEventListener('input', function () { var g = $('#grid'); g.classList.add('searching'); clearTimeout(qt); qt = setTimeout(function () { g.classList.remove('searching'); }, 500); renderGrid(); });
+    $('#qClear').addEventListener('click', clearQ); $('#noClear').addEventListener('click', clearQ);
+  })();
+
+  /* ---------- Hindi / English ---------- */
+  var HIDICT = window.HTI_HI || {}, LANG = 'en';
+  try { if (localStorage.getItem('hti-lang') === 'hi') LANG = 'hi'; } catch (e) {}
+  var txtOrig = new WeakMap(), attrOrig = new WeakMap(), ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
+  function nz(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function translateText(n) {
+    var p = n.parentNode; if (!p || p.nodeType !== 1) return;
+    if (/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName) || p.closest('.split, [data-no-i18n]')) return;
+    var o = txtOrig.get(n);
+    if (LANG === 'hi') {
+      var src = o !== undefined ? o : n.nodeValue, h = HIDICT[nz(src)];
+      if (h) { if (o === undefined) txtOrig.set(n, n.nodeValue); var out = src.match(/^\s*/)[0] + h + src.match(/\s*$/)[0]; if (n.nodeValue !== out) n.nodeValue = out; }
+    } else if (o !== undefined) { n.nodeValue = o; txtOrig.delete(n); }
+  }
+  function translateAttrs(el) {
+    if (el.closest && el.closest('[data-no-i18n]') && el.id !== 'langBtn') return;
+    ATTRS.forEach(function (a) {
+      if (!el.hasAttribute(a)) return;
+      var rec = attrOrig.get(el); if (!rec) { rec = {}; attrOrig.set(el, rec); }
+      if (rec[a] === undefined) rec[a] = el.getAttribute(a);
+      var h = LANG === 'hi' ? HIDICT[nz(rec[a])] : null, v = h || rec[a];
+      if (el.getAttribute(a) !== v) el.setAttribute(a, v);
+    });
+  }
+  function translateSplit(el) {
+    if (!el.dataset.en) { el.dataset.en = nz(el.textContent); el.dataset.lng = 'en'; }
+    if (el.dataset.lng === LANG) return;
+    el.dataset.lng = LANG;
+    el.textContent = (LANG === 'hi' && HIDICT[el.dataset.en]) || el.dataset.en;
+    splitWords(el);
+  }
+  function translateTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { translateText(root); return; }
+    if (root.nodeType !== 1) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = tw.nextNode())) nodes.push(n);
+    nodes.forEach(translateText);
+    var els = qa('[placeholder],[aria-label],[alt],[title]', root); if (root.matches && root.matches('[placeholder],[aria-label],[alt],[title]')) els.push(root);
+    els.forEach(translateAttrs);
+    var sp = qa('.split', root); if (root.classList.contains('split')) sp.push(root);
+    sp.forEach(translateSplit);
+  }
+  var waBtn = document.getElementById('waBtn'), langBtn = document.getElementById('langBtn');
+  var WA_EN = 'Hello Hidden Taste of India, I would like to know more about your products.';
+  function applyLang() {
+    document.documentElement.lang = LANG === 'hi' ? 'hi' : 'en';
+    translateTree(document.body);
+    if (langBtn) { langBtn.textContent = LANG === 'hi' ? 'English' : 'हिन्दी'; langBtn.setAttribute('aria-label', LANG === 'hi' ? HIDICT['Switch language'] : 'Switch language'); }
+    if (waBtn) waBtn.href = 'https://wa.me/919936223360?text=' + encodeURIComponent(LANG === 'hi' ? HIDICT[WA_EN] : WA_EN);
+  }
+  if (langBtn) langBtn.addEventListener('click', function () {
+    LANG = LANG === 'hi' ? 'en' : 'hi';
+    try { localStorage.setItem('hti-lang', LANG); } catch (e) {}
+    applyLang(); renderGrid(); renderPicked();
+  });
+  new MutationObserver(function (ms) {
+    if (LANG !== 'hi') return;
+    ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (nd) { if (nd.nodeType === 1) translateTree(nd); else if (nd.nodeType === 3) translateText(nd); }); });
+  }).observe(document.body, { childList: true, subtree: true });
+  applyLang();
   window.addEventListener('hashchange', route);
   route();
 })();
