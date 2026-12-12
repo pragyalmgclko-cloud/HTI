@@ -641,17 +641,6 @@ html[lang="hi"] * { letter-spacing: normal !important; }
 @media (prefers-reduced-motion: reduce) { .wa::after { animation: none; display: none; } }
 @media (max-width: 960px) { .wa { height: 50px; min-width: 50px; left: 12px; bottom: 12px; } .lang-btn { margin-left: auto; } }
 
-.gl-wrap { position: absolute; inset: 0; }
-.gl-wrap .gl { width: 100%; height: 100%; display: block; }
-.world-pin[data-mode="real"] .stage { display: none; }
-.world-pin:not([data-mode="real"]) .gl-wrap { display: none; }
-.hud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-.w-mode { pointer-events: auto; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(20,8,43,.62); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); }
-.w-mode button { border: 0; border-radius: 999px; min-height: 34px; padding: 0 14px; background: transparent; color: #E9DDF8; font: 600 13.5px var(--body); cursor: pointer; }
-.w-mode button[aria-pressed="true"] { background: var(--gold); color: #2B1650; }
-.w-mode button:disabled { opacity: .4; cursor: not-allowed; }
-.gl-load { position: absolute; inset: 0; display: grid; place-items: center; color: #F3E3BE; font-size: 18px; letter-spacing: .06em; background: radial-gradient(ellipse at 50% 45%, rgba(74,42,124,.7), rgba(15,6,32,.95)); z-index: 2; }
-.gl-load[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -835,16 +824,13 @@ html[lang="hi"] * { letter-spacing: normal !important; }
   </div>
 </div>
 
-<section class="pin world-pin" id="market" data-mode="real" aria-label="Walk through the HTI spice market, a 3D scene">
+<section class="pin world-pin" id="market" aria-label="Walk through the HTI spice market, a 3D scene">
   <div class="pin-stick">
-    <div class="gl-wrap" aria-hidden="true"></div>
     <div class="stage" aria-hidden="true"><div class="cam"></div></div>
     <div class="shafts" aria-hidden="true"></div>
     <div class="vig" aria-hidden="true"></div>
-    <div class="gl-load" hidden>Loading the 3D shop…</div>
     <div class="hud">
-      <div class="hud-top"><p class="eyebrow">Walk through the HTI spice market</p>
-        <div class="w-mode" role="group" aria-label="3D view"><button type="button" data-mode="real" aria-pressed="true">Realistic 3D</button><button type="button" data-mode="classic" aria-pressed="false">Classic</button></div></div>
+      <div><p class="eyebrow">Walk through the HTI spice market</p></div>
       <div></div>
       <div class="cap">
         <div class="w-num">01 / 14</div>
@@ -1736,9 +1722,7 @@ html[lang="hi"] * { letter-spacing: normal !important; }
       }).join('') + "%3C/svg%3E\")";
     pin.style.setProperty('--tile', TILE);
     var items = [], camZ = 0, targetZ = 0, maxZ = 1, mx = 0, my = 0, tx = 0, ty = 0, live = false, raf = 0, W = 400, curP = 0;
-    var NS = reduced, mode = 'real';
-    try { if (localStorage.getItem('hti-shop-mode') === 'classic') mode = 'classic'; } catch (e) {}
-    pin.setAttribute('data-mode', mode);
+    var NS = reduced;
 
     function plane(cls, w, h, tf) {
       var d = document.createElement('div'); d.className = 'plane ' + cls;
@@ -1794,7 +1778,7 @@ html[lang="hi"] * { letter-spacing: normal !important; }
       var nn = (best < 9 ? '0' : '') + (best + 1) + ' / ' + ITEMS.length; if (numEl.textContent !== nn) numEl.textContent = nn;
     }
     function tick() {
-      if (!live || mode !== 'classic') { raf = 0; return; }
+      if (!live) { raf = 0; return; }
       step(false);
       raf = requestAnimationFrame(tick);
     }
@@ -1802,56 +1786,25 @@ html[lang="hi"] * { letter-spacing: normal !important; }
       if (!pin.offsetParent) return;
       curP = NS ? .2 : pinProgress(pin);
       targetZ = curP * maxZ;
-      if (glApi) glApi.setProgress(curP);
       bar.style.transform = 'scaleX(' + curP.toFixed(3) + ')';
       hint.style.opacity = curP > .03 ? 0 : 1;
       cta.classList.toggle('on', curP > .965);
-      if (NS) { step(true); if (glApi) glApi.still(); }
+      if (NS) step(true);
     }
     if (NS) pin.classList.add('is-static');
-    var inView = false;
-    if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window && !NS) {
       new IntersectionObserver(function (es) {
-        inView = es[0].isIntersecting; live = inView && !NS;
-        if (inView && mode === 'real') ensureGL();
-        if (live && mode === 'classic' && !raf) raf = requestAnimationFrame(tick);
-        syncGL();
-      }, { rootMargin: '700px 0px' }).observe(pin);
+        live = es[0].isIntersecting;
+        if (live && !raf) raf = requestAnimationFrame(tick);
+      }, { rootMargin: '200px 0px' }).observe(pin);
     }
     if (!NS && matchMedia('(hover: hover)').matches) {
       pin.addEventListener('mousemove', function (e) {
         var r = stage.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; if (glApi) glApi.setPointer(tx, ty);
+        tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2;
       });
-      pin.addEventListener('mouseleave', function () { tx = 0; ty = 0; if (glApi) glApi.setPointer(0, 0); });
+      pin.addEventListener('mouseleave', function () { tx = 0; ty = 0; });
     }
-    var glWrap = pin.querySelector('.gl-wrap'), glLoad = pin.querySelector('.gl-load'), glApi = null, glState = 'idle';
-    var modeBtns = qa('.w-mode button', pin);
-    function glItems() { return ITEMS.map(function (it) { var pr = byId(it[0]); return { id: it[0], name: it[1], color: pr && pr.color }; }); }
-    function onGLIndex(i) { var nm = ITEMS[i][1]; if (nameEl.textContent !== nm) nameEl.textContent = nm; var nn = (i < 9 ? '0' : '') + (i + 1) + ' / ' + ITEMS.length; if (numEl.textContent !== nn) numEl.textContent = nn; }
-    function syncGL() { if (glApi) glApi.setActive(inView && mode === 'real' && !NS); }
-    function ensureGL() {
-      if (glState !== 'idle') return;
-      glState = 'loading'; glLoad.hidden = false;
-      import('./shop3d.js').then(function (m) {
-        glApi = m.start({ mount: glWrap, items: glItems(), photoBase: 'img/', logo: 'mark.png', onIndex: onGLIndex, onReady: function () { glLoad.hidden = true; } });
-        glState = 'ready'; glApi.setProgress(curP); syncGL(); if (NS) glApi.still();
-        setTimeout(function () { glLoad.hidden = true; }, 6000);
-      }).catch(function (err) {
-        glState = 'failed'; glLoad.hidden = true; if (window.console) console.warn('3D shop unavailable, using classic view', err);
-        setMode('classic', true); if (modeBtns[0]) { modeBtns[0].disabled = true; modeBtns[0].title = '3D is not available on this device'; }
-      });
-    }
-    function setMode(m, noSave) {
-      mode = m; pin.setAttribute('data-mode', m);
-      modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
-      if (!noSave) { try { localStorage.setItem('hti-shop-mode', m); } catch (e) {} }
-      if (m === 'real') ensureGL();
-      if (m === 'classic') { glLoad.hidden = true; if (live && !raf) raf = requestAnimationFrame(tick); if (NS) step(true); }
-      syncGL();
-    }
-    modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
-    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { setHH(); build(); update(); }, 150); });
     build(); update();
     return { update: update };
